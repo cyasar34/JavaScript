@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TELFON NUMARASI DOĞRULAMA</title>
+</head>
+<body>
+    
+</body>
+<script>
+    let pattern=/\d{3}-\d{3}-\d{4}/;
+    document.writeln("Test 1 (555-123-4567): " + pattern.test("555-123-4567"));
+    document.writeln("<br>");
+    document.writeln("Test 2 (5551234567): " + pattern.test("5551234567"));
+    document.writeln("<br>");
+    document.writeln("Test 3 (55-123-4567): " + pattern.test("55-123-4567"));
+</script>
+</html>

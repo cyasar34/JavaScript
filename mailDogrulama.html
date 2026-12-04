@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAİL DOĞRULAMA</title>
+</head>
+<body>
+    <h3>Mail Doğrulama</h3>
+    <input type="text" id="emailGiris" placeholder="abc@site.com">
+    <button onclick="dogrula()">Maili Doğrula</button>
+    <div id="sonuc"></div>
+</body>
+<script>
+    function dogrula() {
+        let email = document.getElementById("emailGiris").value;
+        let pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        let sonucDiv = document.getElementById("sonuc");
+        
+        if (pattern.test(email)) {
+            sonucDiv.innerHTML = "Geçerli bir mail adresi girdiniz.";
+            sonucDiv.style.color = "green";
+            sonucDiv.innerHTML+='<br>Kullanıcı: '+email.split('@')[0];
+            sonucDiv.innerHTML+='<br>Domain: '+email.split('@')[1];  
+        } 
+        else {
+            sonucDiv.innerHTML = "Geçersiz bir mail adresi girdiniz.";
+            sonucDiv.style.color = "red";
+        }
+    }   
+</script>
+</html>
