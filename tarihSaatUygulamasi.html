@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarih Saat Uygulaması</title>
+</head>
+<body>
+    <h3>Tarih ve Saat Uygulaması</h3>
+    <p>Son ziyaretiniz: <span id="ziyaret-zamani">İlk Kez Ziyaret Ediyorsunuz</span></p>
+</body>
+<script>
+    const ziyaretZamaniGosterge=document.getElementById("ziyaret-zamani");
+    const ZAMAN_ANAHTARI='sonZiyaretTarihi';
+    function ziyaretiYonet(){
+        const sonZamanString=localStorage.getItem(ZAMAN_ANAHTARI);
+        if(sonZamanString){
+            ziyaretZamaniGosterge.textContent=sonZamanString;
+        }
+        const simdikiZaman=new Date();
+        const yeniZamanString=simdikiZaman.toLocaleString();
+        localStorage.setItem(ZAMAN_ANAHTARI,yeniZamanString);
+        console.log("Yeni zaman kaydedildi: ${yeniZamanString}");
+    }
+    ziyaretiYonet();
+</script>
+</html>

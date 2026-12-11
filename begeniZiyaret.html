@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çoklu Sayaç</title>
+</head>
+<body>
+    <h3>JSON ile Kalıcı Kayıt</h3>
+    <p>Beğeni Sayısı: <span id="begeni-gosterge">0</span></p>
+    <p>Ziyaret Sayısı: <span id="ziyaret-gosterge">0</span></p>
+    <button id="begeni-btn">Beğeni Ekle</button>
+</body>
+</html>
+<script>
+const begeniGosterge = document.getElementById('begeni-gosterge');
+const ziyaretGosterge = document.getElementById('ziyaret-gosterge');
+const begeniBtn = document.getElementById('begeni-btn');
+const SAYACLAR_KEY = 'cokluSayacDegerleri'; 
+function sayaclariIsle(islemTipi) 
+{
+    const sayacString = localStorage.getItem(SAYACLAR_KEY);
+    let sayacNesnesi;
+    if (sayacString) 
+{
+        sayacNesnesi = JSON.parse(sayacString); 
+ } 
+else 
+{
+        sayacNesnesi = { begeni: 0, ziyaret: 0 };
+ }
+    if (islemTipi === 'ziyaret') 
+{
+        sayacNesnesi.ziyaret += 1; 
+ } 
+else if (islemTipi === 'begeni') 
+{
+        sayacNesnesi.begeni += 1;
+ }
+   
+    const guncelSayacString = JSON.stringify(sayacNesnesi); 
+    localStorage.setItem(SAYACLAR_KEY, guncelSayacString);
+    begeniGosterge.textContent = sayacNesnesi.begeni;
+    ziyaretGosterge.textContent = sayacNesnesi.ziyaret;
+}
+sayaclariIsle('ziyaret');
+begeniBtn.addEventListener('click', () => {
+    sayaclariIsle('begeni');
+});
+</script>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Uygulaması</title>
+</head>
+<body>
+<h1>Not Uygulaması</h1>
+<p>Kayıtlı Not: <span id="not-gosterge"></span></p>
+<button id="kaydet_btn">Notu Kaydet</button>
+<button id="sil_btn">Notu Sil</button>
+</body>
+<script>
+    const notGosterge=document.getElementById("not-gosterge");
+    const kaydetBtn=document.getElementById("kaydet_btn");
+    const silBtn=document.getElementById("sil_btn");
+    const NOT_KEY='hizliNotum';
+    const kayitliNot="Bugün LocalStorage ile not kaydettim!";
+    function durumuGoster(){
+        const kayitliNot=localStorage.getItem(NOT_KEY);
+        if(kayitliNot){
+            notGosterge.textContent=kayitliNot;
+            notGosterge.style.color="green";
+        }else{
+            notGosterge.textContent="Henüz bir not kaydedilmedi.";
+            notGosterge.style.color="red";
+        }
+    }
+    kaydetBtn.addEventListener("click",()=>{
+        localStorage.setItem(NOT_KEY,kayitliNot);
+        durumuGoster();
+        console.log("Not kaydedildi."+kayitliNot);
+    });
+    silBtn.addEventListener("click",()=>{
+        localStorage.removeItem(NOT_KEY);
+        durumuGoster();
+        console.log("Not silindi.");
+    });
+    durumuGoster();
+    </script>
+</html>
